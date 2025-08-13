@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscorp - Ticket de Compra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ticket-container">
+        <div class="ticket">
+            <div class="ticket-header">
+                <img src="logo-modified.png" alt="Oscorp Logo">
+                <h1>OSCORP</h1>
+                <p>INNOVACIÓN RADICAL - LO IMPOSIBLE ES SOLO EL INICIO</p>
+            </div>
+            
+            <div class="ticket-body" id="ticket-content">
+                <!-- El contenido del ticket se generará con JavaScript -->
+            </div>
+            
+            <div class="ticket-footer">
+                <button onclick="window.print()" class="btn btn-primary">IMPRIMIR TICKET</button>
+                <a href="ventas.html" class="btn btn-secondary">VOLVER A COMPRAR</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Generar el ticket al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            generateTicketFromCart();
+        });
+
+        function generateTicketFromCart() {
+            const cart = JSON.parse(localStorage.getItem('oscorpCart')) || [];
+            const ticketContent = document.getElementById('ticket-content');
+            
+            if (cart.length === 0) {
+                ticketContent.innerHTML = '<p class="empty-message">No hay productos en el ticket</p>';
+                return;
+            }
+
+            let html = `
+                <div class="products-list">
+                    <h2>TUS PRODUCTOS</h2>
+            `;
+
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                html += `
+                    <div class="product-item">
+                        <span class="product-name">${item.name} (${item.quantity})</span>
+                        <span class="product-price">${formatPrice(item.price * item.quantity)}</span>
+                    </div>
+                `;
+                subtotal += item.price * item.quantity;
+            });
+
+            const iva = subtotal * 0.16;
+            const total = subtotal + iva;
+
+            html += `
+                </div>
+                <div class="divider"></div>
+                <div class="summary">
+                    <h2>RESUMEN DE COMPRA</h2>
+                    <div class="summary-row">
+                        <span class="summary-label">Subtotal:</span>
+                        <span class="summary-value">${formatPrice(subtotal)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">IVA (16%):</span>
+                        <span class="summary-value">${formatPrice(iva)}</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span class="summary-label">Total:</span>
+                        <span class="summary-value">${formatPrice(total)}</span>
+                    </div>
+                </div>
+                <div class="ticket-number">
+                    <p>Ticket #${generateTicketNumber()}</p>
+                    <p>Fecha: ${new Date().toLocaleString('es-MX')}</p>
+                </div>
+            `;
+
+            ticketContent.innerHTML = html;
+        }
+
+        function generateTicketNumber() {
+            const now = new Date();
+            return `OSC-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${Math.floor(1000 + Math.random() * 9000)}`;
+        }
+
+        function formatPrice(price) {
+            return '$' + price.toLocaleString('es-MX') + ' MXN';
+        }
+    </script>
+</body>
+</html>

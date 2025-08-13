@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscorp Corporation | Carrito de Compras</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader">
+        <div class="oscorp-logo">
+            <div class="hexagon"></div>
+            <img src="logo-modified.png" alt="Logo de ejemplo" width="50" height="50">
+            <span>OSCORP</span>
+        </div>
+    </div>
+
+    <!-- Header/Navbar -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="hexagon-menu">
+                    <div class="hexagon">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="index.html#nosotros">Nosotros</a></li>
+                        <li><a href="index.html#mision">Misión y Visión</a></li>
+                        <li><a href="index.html#planeaciones">Planeación</a></li>
+                        <li><a href="index.html#direccion-control">Dirección</a></li>
+                        <li><a href="index.html#contact">Contacto</a></li>
+                        <li><a href="ventas.html">Productos</a></li>
+                        <li><a href="carrito.html" class="cart-link"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a></li>
+                    </ul>
+                </div>
+                <img src="logo-modified.png" alt="Logo de ejemplo" width="50" height="50">
+                <h1>OSCORP</h1>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="cart-hero" class="hero">
+        <div class="hero-content">
+            <h2 class="glitch" data-text="TU CARRITO">TU <span>CARRITO</span></h2>
+            <p>REVISA Y COMPLETA TU COMPRA.</p>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart" class="about">
+        <div class="cart-container">
+            <div class="cart-items">
+                <h3>TUS <span>PRODUCTOS</span></h3>
+                <div id="cart-products" class="cart-products">
+                    <!-- Los productos se agregarán dinámicamente aquí -->
+                    <p class="empty-cart-message">Tu carrito está vacío</p>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <h3>RESUMEN DE <span>COMPRA</span></h3>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0 MXN</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>IVA (16%):</span>
+                        <span id="iva">$0 MXN</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">$0 MXN</span>
+                    </div>
+                </div>
+                <button id="generate-ticket" class="circuit-btn">GENERAR TICKET</button>
+                <a href="ventas.html" class="circuit-btn continue-shopping">SEGUIR COMPRANDO</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 OSCORP CORPORATION. TODOS LOS DERECHOS RESERVADOS.</p>
+        <div class="social">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Función para formatear precios
+        function formatPrice(price) {
+            return '$' + price.toLocaleString('es-MX') + ' MXN';
+        }
+
+        // Cargar carrito al iniciar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = JSON.parse(localStorage.getItem('oscorpCart')) || [];
+            const cartProducts = document.getElementById('cart-products');
+            const subtotalElement = document.getElementById('subtotal');
+            const ivaElement = document.getElementById('iva');
+            const totalElement = document.getElementById('total');
+            
+            // Actualizar contador del carrito
+            updateCartCount();
+            
+            if (cart.length === 0) {
+                cartProducts.innerHTML = '<p class="empty-cart-message">Tu carrito está vacío</p>';
+                subtotalElement.textContent = formatPrice(0);
+                ivaElement.textContent = formatPrice(0);
+                totalElement.textContent = formatPrice(0);
+                return;
+            }
+
+            cartProducts.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const productElement = document.createElement('div');
+                productElement.className = 'cart-product';
+                productElement.innerHTML = `
+                    <div class="cart-product-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-product-info">
+                        <h4>${item.name}</h4>
+                        <p class="cart-product-price">${formatPrice(item.price)}</p>
+                        <div class="cart-product-quantity">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-btn" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+                `;
+                cartProducts.appendChild(productElement);
+                
+                subtotal += item.price * item.quantity;
+            });
+
+            // Calcular totales
+            const iva = subtotal * 0.16;
+            const total = subtotal + iva;
+
+            subtotalElement.textContent = formatPrice(subtotal);
+            ivaElement.textContent = formatPrice(iva);
+            totalElement.textContent = formatPrice(total);
+
+            // Agregar event listeners a los botones
+            document.querySelectorAll('.minus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    updateQuantity(this.dataset.id, -1);
+                });
+            });
+
+            document.querySelectorAll('.plus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    updateQuantity(this.dataset.id, 1);
+                });
+            });
+
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    removeFromCart(this.dataset.id);
+                });
+            });
+        });
+
+        // Función para actualizar cantidad
+        function updateQuantity(productId, change) {
+            let cart = JSON.parse(localStorage.getItem('oscorpCart')) || [];
+            const productIndex = cart.findIndex(item => item.id == productId);
+            
+            if (productIndex !== -1) {
+                cart[productIndex].quantity += change;
+                
+                if (cart[productIndex].quantity <= 0) {
+                    cart.splice(productIndex, 1);
+                }
+                
+                localStorage.setItem('oscorpCart', JSON.stringify(cart));
+                location.reload(); // Recargar la página para actualizar
+            }
+        }
+
+        // Función para eliminar producto del carrito
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('oscorpCart')) || [];
+            cart = cart.filter(item => item.id != productId);
+            localStorage.setItem('oscorpCart', JSON.stringify(cart));
+            location.reload(); // Recargar la página para actualizar
+        }
+
+        // Botón de pago
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            const cart = JSON.parse(localStorage.getItem('oscorpCart')) || [];
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            // Aquí iría la lógica de pago
+            alert('Compra realizada con éxito. ¡Gracias por tu compra en Oscorp!');
+            
+            // Vaciar el carrito después de la compra
+            localStorage.removeItem('oscorpCart');
+            location.reload();
+        });
+    </script>
+</body>
+</html>

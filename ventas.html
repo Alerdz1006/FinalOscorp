@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscorp Corporation | Productos Tecnológicos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader">
+        <div class="oscorp-logo">
+            <div class="hexagon"></div>
+            <img src="logo-modified.png" alt="Logo de ejemplo" width="50" height="50">
+            <span>OSCORP</span>
+        </div>
+    </div>
+
+    <!-- Header/Navbar -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="hexagon-menu">
+                    <div class="hexagon">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="index.html#nosotros">Nosotros</a></li>
+                        <li><a href="index.html#mision">Misión y Visión</a></li>
+                        <li><a href="index.html#planeaciones">Planeación</a></li>
+                        <li><a href="index.html#direccion-control">Dirección</a></li>
+                        <li><a href="index.html#contact">Contacto</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="carrito.html" class="cart-link"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a></li>
+                    </ul>
+                </div>
+                <img src="logo-modified.png" alt="Logo de ejemplo" width="50" height="50">
+                <h1>OSCORP</h1>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="products-hero" class="hero">
+        <div class="hero-content">
+            <h2 class="glitch" data-text="TECNOLOGÍA DEL FUTURO">TECNOLOGÍA <span>DEL FUTURO</span></h2>
+            <p>DISPONIBLE HOY.</p>
+            <button class="cta-button circuit-btn">VER CATÁLOGO COMPLETO</button>
+        </div>
+        <div class="hero-image">
+            <img src="logo-modified.png" alt="Oscorp Tech" width="150" height="150" id="floating-img">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="about">
+        <h3>NUESTROS <span>PRODUCTOS</span></h3>
+        <p>Innovación radical al servicio de la humanidad</p>
+        
+        <div class="about-cards">
+            <!-- Product 1 -->
+            <div class="product-card" data-id="1">
+                <div class="product-image">
+                    <img src="suero.jpg" alt="Globulina Verde">
+                    <div class="product-stock">STOCK: 15</div>
+                </div>
+                <div class="product-info">
+                    <h4>Globulina Verde</h4>
+                    <p class="product-description">Suero que aumenta considerablemente las capacidades fisicas, excelente para poder desempeñarse excelente y destacar en cualquier tipo de deporte.</p>
+                    <div class="product-price">$1,250,000 MXN</div>
+                    <button class="product-button circuit-btn" data-id="1">AÑADIR AL CARRITO</button>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card" data-id="2">
+                <div class="product-image">
+                    <img src="granada.jpg" alt="Armamento explosivo de alta latencia">
+                    <div class="product-stock low-stock">STOCK: 3</div>
+                </div>
+                <div class="product-info">
+                    <h4>Armamento explosivo de alta latencia</h4>
+                    <p class="product-description">Armamento explosivo con gran capacidad destructiva y que es eficiente para trabajos pesados.</p>
+                    <div class="product-price">$850,000 MXN</div>
+                    <button class="product-button circuit-btn" data-id="2">AÑADIR AL CARRITO</button>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card" data-id="3">
+                <div class="product-image">
+                    <img src="permisos.jpg" alt="Credencial">
+                    <div class="product-stock">STOCK: 42</div>
+                </div>
+                <div class="product-info">
+                    <h4>Credencial de uso empresarial</h4>
+                    <p class="product-description">Credencial para uso empresarial, incluye liston para uso cotidiano</p>
+                    <div class="product-price">$250 MXN</div>
+                    <button class="product-button circuit-btn" data-id="3">AÑADIR AL CARRITO</button>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="product-card" data-id="4">
+                <div class="product-image">
+                    <img src="araña.jpg" alt="Surveillance Drone">
+                    <div class="product-stock">STOCK: 28</div>
+                </div>
+                <div class="product-info">
+                    <h4>Frasco con araña mutante</h4>
+                    <p class="product-description">Frasco el cual contiene araña mutante para analisis de laboratorio.</p>
+                    <div class="product-price">$320,000 MXN</div>
+                    <button class="product-button circuit-btn" data-id="4">AÑADIR AL CARRITO</button>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="product-card" data-id="5">
+                <div class="product-image">
+                    <img src="aero.jpg" alt="Aerodeslizador">
+                    <div class="product-stock out-of-stock">AGOTADO</div>
+                </div>
+                <div class="product-info">
+                    <h4>Aerodeslizador de uso completo</h4>
+                    <p class="product-description">Aerodeslizador conectado mediante red neuronal, con capacidad de cargar hasta 200kg, recarga solar y compartimientos.</p>
+                    <div class="product-price">$1,750,000 MXN</div>
+                    <button class="product-button" disabled>AGOTADO</button>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="product-card" data-id="6">
+                <div class="product-image">
+                    <img src="maletin.jpg" alt="Maletin STARK">
+                   <div class="product-stock">STOCK: 67</div>
+                </div>
+                <div class="product-info">
+                    <h4>Maletin STARK</h4>
+                    <p class="product-description">Dispositivo de autodefensa en colaboracion con STARK INDUSTRIES, desplega exoesqueleto que brinda seguridad con armamento incluido.</p>
+                    <div class="product-price">$95,000 MXN</div>
+                    <button class="product-button circuit-btn" data-id="6">AÑADIR AL CARRITO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón para ver el carrito -->
+        <div class="view-cart-container">
+            <a href="carrito.html" class="cta-button circuit-btn view-cart-btn">VER CARRITO (<span class="cart-count">0</span>)</a>
+        </div>
+    </section>
+
+    <!-- Tech Specs -->
+    <section id="tech-specs" class="about">
+        <h3>ESPECIFICACIONES <span>TÉCNICAS</span></h3>
+        <p>La más avanzada tecnología militar adaptada para uso civil</p>
+        
+        <div class="about-cards">
+            <div class="card">
+                <i class="fas fa-shield-alt"></i>
+                <h4>SEGURIDAD GARANTIZADA</h4>
+                <p>Todos nuestros productos incluyen sistemas de autodestrucción y bloqueo biométrico para proteger su inversión.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-bolt"></i>
+                <h4>ALTO RENDIMIENTO</h4>
+                <p>Diseñados para operar en condiciones extremas con un mínimo mantenimiento.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-user-secret"></i>
+                <h4>PRIVACIDAD</h4>
+                <p>Sistemas de encriptación cuántica para proteger sus datos y operaciones.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 OSCORP CORPORATION. TODOS LOS DERECHOS RESERVADOS.</p>
+        <div class="social">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
